@@ -11,7 +11,7 @@ class TestAppMain(unittest.TestCase):
     @patch('app.os.path.exists', return_value=True)
     @patch('builtins.open', new_callable=mock_open)
     def test_writes_message_to_file(self, mock_file, mock_exists,
-                                     mock_makedirs, mock_argv):
+                                     mock_makedirs):
         from app import main
         main()
         mock_file.assert_any_call("data/output.txt", "w")
@@ -23,7 +23,7 @@ class TestAppMain(unittest.TestCase):
     @patch('app.os.path.exists', return_value=True)
     @patch('builtins.open', new_callable=mock_open)
     def test_writes_empty_message(self, mock_file, mock_exists,
-                                   mock_makedirs, mock_argv):
+                                   mock_makedirs):
         from app import main
         main()
         mock_file.return_value.write.assert_called_once_with("")
@@ -39,7 +39,7 @@ class TestAppMain(unittest.TestCase):
     @patch('app.os.path.exists', return_value=False)
     @patch('builtins.open', new_callable=mock_open)
     def test_exits_when_file_missing(self, mock_file, mock_exists,
-                                      mock_makedirs, mock_argv):
+                                      mock_makedirs):
         from app import main
         with self.assertRaises(SystemExit):
             main()
@@ -50,7 +50,7 @@ class TestAppMain(unittest.TestCase):
     @patch('builtins.open', new_callable=mock_open,
            read_data='Some message')
     def test_verifies_content(self, mock_file, mock_exists,
-                               mock_makedirs, mock_argv):
+                               mock_makedirs):
         from app import main
         main()
         mock_file.assert_any_call("data/output.txt", "r")
